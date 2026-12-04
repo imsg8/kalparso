@@ -23,10 +23,13 @@ for k in ("rules", "muril", "xlmr", "mdistil"):
 # int8 against fp32, seed 13, on Human-Test
 H = load(f"{ROOT}/data/human/human_test.jsonl"); S = subsets(H)["all"]
 acc = lambda p: 100 * sum(dt_ok(x, p.get(x["id"], {})) for x in S) / len(S)
+# int8 = reduce_range quantization scored on the i7-9700 (MuRIL: default quantization, which collapses either way);
+# int8_qdefault_orig = default dynamic quantization scored on the training-time machine (pre-v1.2.0 numbers)
 print(f"Seed 13 on the {len(S)} scored Human-Test entries, fp32 and dynamic int8")
 for m in ("xlmr", "mdistil", "muril"):
     print(f"  {m:8} fp32 {acc(load(f'{R}/kaggle_train_v3/A2_{m}_v3_phinc_s13.test_human.jsonl')):.1f}   "
-          f"int8 {acc(load(f'{R}/int8/A2_{m}_v3_phinc_s13.int8.test_human.jsonl')):.1f}")
+          f"int8 {acc(load(f'{R}/int8/A2_{m}_v3_phinc_s13.int8.test_human.jsonl')):.1f}   "
+          f"(default quantization, original machine {acc(load(f'{R}/int8/A2_{m}_v3_phinc_s13.int8_qdefault_orig.test_human.jsonl')):.1f})")
 
 # LLM answers timed on the CPU against the GPU accuracy runs (v2 prompt), and Ollama's token counts
 key = lambda r: (r.get("type"), r.get("date"), r.get("time")); n = same = 0; prompt = []
