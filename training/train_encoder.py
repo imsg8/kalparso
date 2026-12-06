@@ -194,7 +194,9 @@ for short, (name, lr) in MODELS.items():
             try:
                 torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"]), f"{d}/model.onnx", dynamo=False, **kw)
                 from onnxruntime.quantization import quantize_dynamic, QuantType
-                quantize_dynamic(f"{d}/model.onnx", f"{d}/model.int8.onnx", weight_type=QuantType.QInt8)
+                # reduce_range: 7-bit weights avoid int16 overflow in ONNX Runtime's u8s8 kernels on x86 CPUs
+                # without VNNI (e.g. the i7-9700 benchmark machine); without it mDistilBERT int8 collapses there.
+                quantize_dynamic(f"{d}/model.onnx", f"{d}/model.int8.onnx", weight_type=QuantType.QInt8, reduce_range=True)
             except Exception as e:
                 print("onnx export failed", e)
             json.dump({"labels": LABELS, "types": TYPES, "dirs": DIRS, "maxlen": MAXLEN}, open(f"{d}/meta.json", "w"))

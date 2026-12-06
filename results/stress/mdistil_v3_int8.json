@@ -1,93 +1,100 @@
 {
  "system": "onnx",
- "arg": "results/A2_mdistil_v3_phinc_s13_onnx:model.int8.onnx",
+ "arg": "results/A2_mdistil_v3_phinc_s13_onnx:model.int8.onnx (reduce_range)",
  "threads": 1,
  "mode": "few2",
  "host_cpus": 8,
- "started": "2026-10-31T02:33:37",
- "idle_cores": 0.137,
- "idle_watts": 2.08,
- "load_s": 1.59,
+ "started": "2026-12-04T13:39:43",
+ "idle_cores": 0.547,
+ "idle_watts": 5.21,
+ "cool": {
+  "limit_c": 0,
+  "pauses": 0,
+  "paused_s": 0.0,
+  "max_c": null
+ },
+ "load_s": 1.58,
  "model_file_mb": 128.87001514434814,
  "single": {
   "n": 300,
-  "median_ms": 9.324539999852277,
-  "p95_ms": 13.862095000149566,
-  "p99_ms": 15.080746999956318,
-  "mean_ms": 9.640569753346426,
-  "max_ms": 15.483246999792755,
-  "cpu_s_per_entry": 0.009633333333333334,
-  "joules_per_entry": 0.4106174366666528,
-  "watts": 42.51277157480625,
-  "joules_above_idle_per_entry": 0.39052737345438315
+  "median_ms": 9.428064506209921,
+  "p95_ms": 14.056299012736417,
+  "p99_ms": 15.580712992232293,
+  "mean_ms": 9.76434270007303,
+  "max_ms": 17.667594001977704,
+  "cpu_s_per_entry": 0.009766666666666667,
+  "joules_per_entry": 0.4108591399999568,
+  "watts": 41.96527880611455,
+  "joules_above_idle_per_entry": 0.3598508736355288
  },
- "peak_rss_mb": 357.3,
+ "peak_rss_mb": 357.2,
  "conc": {
   "1": {
    "n": 400,
-   "throughput_per_s": 107.39113516850426,
-   "median_ms": 9.001979000004212,
-   "p95_ms": 13.565031999860366,
-   "p99_ms": 14.93460799974855,
-   "cores_used": 1.001422335446302,
-   "joules_per_entry": 0.39358221500000584,
-   "joules_above_idle_per_entry": 0.3742137634352064
+   "throughput_per_s": 106.8256795675127,
+   "median_ms": 9.103350006625988,
+   "p95_ms": 13.397713002632372,
+   "p99_ms": 15.60887300001923,
+   "cores_used": 1.0014907459454316,
+   "joules_per_entry": 0.40458666999998966,
+   "joules_above_idle_per_entry": 0.35581562523722426
   },
   "2": {
    "n": 400,
-   "throughput_per_s": 189.53389357222596,
-   "median_ms": 10.138390000065556,
-   "p95_ms": 15.175114000157919,
-   "p99_ms": 18.215643000075943,
-   "cores_used": 1.9995825771869842,
-   "joules_per_entry": 0.21824452750001,
-   "joules_above_idle_per_entry": 0.20727023704041275
+   "throughput_per_s": 188.66011158752755,
+   "median_ms": 10.363024506659713,
+   "p95_ms": 15.290975003154017,
+   "p99_ms": 16.710464988136664,
+   "cores_used": 2.0045136856174794,
+   "joules_per_entry": 0.22136997749999865,
+   "joules_above_idle_per_entry": 0.1937541770207179
   },
   "4": {
    "n": 400,
-   "throughput_per_s": 319.1396217917887,
-   "median_ms": 11.971480500051257,
-   "p95_ms": 17.604173000108858,
-   "p99_ms": 20.56402599919238,
-   "cores_used": 3.9493528196733863,
-   "joules_per_entry": 0.13910440999999993,
-   "joules_above_idle_per_entry": 0.13258688645240035
+   "throughput_per_s": 315.8209251273887,
+   "median_ms": 12.142694504291285,
+   "p95_ms": 18.207671004347503,
+   "p99_ms": 20.435633006854914,
+   "cores_used": 3.94776156409236,
+   "joules_per_entry": 0.14019022250002308,
+   "joules_above_idle_per_entry": 0.12369353217496463
   },
   "8": {
    "n": 400,
-   "throughput_per_s": 512.0346610596449,
-   "median_ms": 14.82591300009517,
-   "p95_ms": 21.427567000500858,
-   "p99_ms": 23.88779499960947,
-   "cores_used": 7.718922515474144,
-   "joules_per_entry": 0.10252323500000785,
-   "joules_above_idle_per_entry": 0.09846101000200579
+   "throughput_per_s": 455.8976183911083,
+   "median_ms": 16.103698493679985,
+   "p95_ms": 27.087927010143176,
+   "p99_ms": 34.22979501192458,
+   "cores_used": 7.123400287361064,
+   "joules_per_entry": 0.11006609500000195,
+   "joules_above_idle_per_entry": 0.09863809057570506
   }
  },
  "sustain": {
   "seconds": 120.0,
-  "n": 13353,
-  "throughput_per_s": 111.26632865339234,
-  "median_ms": 8.638668000457983,
-  "p99_ms": 15.525331000389997,
+  "n": 13168,
+  "throughput_per_s": 109.72471679030323,
+  "median_ms": 8.761821496591438,
+  "p99_ms": 15.58506500441581,
   "windows_30s_median_ms": [
-   8.64,
-   8.61,
-   8.79,
-   8.53
+   8.82,
+   8.74,
+   8.77,
+   8.77
   ],
-  "cores_used": 1.0013386290929498,
-  "watts": 40.818918940652075,
-  "first_vs_last_window": 0.987
+  "cores_used": 1.0015046864388324,
+  "watts": 36.790264707112,
+  "first_vs_last_window": 0.994
  },
  "spike": {
   "n": 30,
-  "wall_ms": 14.454053000008571,
+  "wall_ms": 15.662001496821176,
   "cpu_s": 0.01999999999998181,
-  "joules_above_idle": 0.3439209004818986,
-  "peak_cores": 0.9905635450206456,
+  "joules_above_idle": 0.2934070332569536,
+  "peak_cores": 0.9901663706957125,
   "above_1core_ms": 0.0,
   "above_half_machine_ms": 0.0,
   "note": "10 ms sampling; spikes shorter than one sample show as 0-10 ms"
- }
+ },
+ "note": "v1.2.0: int8 re-quantized with reduce_range=True (bench/requantize.py); the *_qdefault.json run used default dynamic quantization"
 }

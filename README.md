@@ -9,7 +9,7 @@ Grounding informal Hinglish planner entries to an exact date and time, on a CPU,
 | System | Parameters | Accuracy | CPU latency per entry |
 |---|---|---|---|
 | **KalParso-MuRIL** (5 seeds) | 0.24B | **86.1 ± 0.3%** | 29 ms (fp32, 1 core) |
-| **KalParso-XLM-R** (5 seeds) | 0.28B | **85.4 ± 0.6%** | **17 ms** (int8, 1 core) |
+| **KalParso-XLM-R** (5 seeds) | 0.28B | **85.4 ± 0.6%** | **18 ms** (int8, 1 core) |
 | KalParso-mDistilBERT (5 seeds) | 0.14B | 84.3 ± 0.9% | 9 ms (int8, 1 core) |
 | Cascade: KalParso-MuRIL, gemma4:26b on 6% of entries | 0.24B + 26B | 88.0 ± 0.1% | about 0.7 s on average |
 | Rules only (this repo's grounder with a rule tagger) | 0 | 85.7% | |
@@ -83,7 +83,7 @@ Grounding stays low because the lexicon has no formal Hindi number words or Deva
 | `baselines/` | Rules, dateparser, Duckling, untrained LLMs through Ollama (`llm_eval.py`) |
 | `llm_eval/kaggle_runs/` | The LLM accuracy runs (Kaggle, 2 x T4) |
 | `bench/` | CPU latency, throughput, energy (RAPL), thermal-safe LLM timing, and the NTX out-of-domain check (`eval_ntx.py`) |
-| `results/` | Predictions (human and v3 Synth-Test), timing JSON, report scripts; `dataset_search/` holds the resource-search query logs and the two rerun scripts (Semantic Scholar, and OpenAlex for the six queries it kept refusing). The v1 systems on Synth-Test are in `kaggle_a/` (encoders, learned and rule tense, 3 seeds), `kaggle_b/` (Qwen3-0.6B + LoRA), `llm/llm_q35_*.jsonl`, `dateparser.test_synth.jsonl` and `rules.test_synth.jsonl`; `int8/` has the seed-13 int8 predictions on Human-Test; `stress/llmcpu_*.preds.jsonl` has every LLM answer timed on the CPU with its token counts; `tense_real_phinc.json` has the tense labels on 120 PHINC tweets (texts not included) |
+| `results/` | Predictions (human and v3 Synth-Test), timing JSON, report scripts; `dataset_search/` holds the resource-search query logs and the two rerun scripts (Semantic Scholar, and OpenAlex for the six queries it kept refusing). The v1 systems on Synth-Test are in `kaggle_a/` (encoders, learned and rule tense, 3 seeds), `kaggle_b/` (Qwen3-0.6B + LoRA), `llm/llm_q35_*.jsonl`, `dateparser.test_synth.jsonl` and `rules.test_synth.jsonl`; `int8/` has the seed-13 int8 predictions on Human-Test (7-bit `reduce_range` weights, scored on the i7-9700; `*_qdefault_orig` are the pre-v1.2.0 default-quantization files scored on the original machine); `figures/` has the scripts that draw every data figure of the paper; `stress/llmcpu_*.preds.jsonl` has every LLM answer timed on the CPU with its token counts; `tense_real_phinc.json` has the tense labels on 120 PHINC tweets (texts not included) |
 | `scripts/` | PHINC weak labels and where to get third-party data |
 
 ## Synthetic data
@@ -115,9 +115,11 @@ On Hugging Face, each with ONNX files for CPU inference, fp16 safetensors and th
 
 | Model | Base | Held-out test | Use |
 |---|---|---|---|
-| [kalparso-xlmr](https://huggingface.co/imsg8/kalparso-xlmr) | XLM-R base | 86.4% (int8: 85.8%) | Recommended: int8, 278 MB, 17 ms per entry |
+| [kalparso-xlmr](https://huggingface.co/imsg8/kalparso-xlmr) | XLM-R base | 86.4% (int8: 86.0%) | Recommended: int8, 278 MB, 18 ms per entry |
 | [kalparso-muril](https://huggingface.co/imsg8/kalparso-muril) | MuRIL base | 86.4% | Most accurate; fp32 only, int8 breaks it |
-| [kalparso-mdistil](https://huggingface.co/imsg8/kalparso-mdistil) | mDistilBERT | 85.0% (int8: 83.6%) | Smallest: int8, 135 MB, 9 ms per entry |
+| [kalparso-mdistil](https://huggingface.co/imsg8/kalparso-mdistil) | mDistilBERT | 85.0% (int8: 85.0%) | Smallest: int8, 135 MB, 9 ms per entry |
+
+**int8 files (v1.2.0).** The int8 ONNX files are quantized with 7-bit weights (`reduce_range=True`, `bench/requantize.py`). With default dynamic quantization, ONNX Runtime's 8-bit kernels can saturate on x86 CPUs that have AVX2 but not VNNI (the i7-9700 used for every CPU number in the paper is one), and the earlier default-quantized mDistilBERT file scored 24.2% there instead of 85.0%. If you quantize a model yourself, re-score it on the CPU it will run on.
 
 Data: [imsg8/kalparso](https://huggingface.co/datasets/imsg8/kalparso) (configs `synthetic` and `human`).
 
